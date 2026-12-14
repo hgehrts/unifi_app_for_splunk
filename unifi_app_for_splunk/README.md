@@ -171,7 +171,7 @@ Applied automatically to `ubnt`, `ubnt:wireless`, `ubnt:dns`:
 | **UniFi - Client Drilldown** | One **or more** clients (multi-select): identity + vendor, **wired switch or Wi-Fi AP attachment** (model/IP/state), APs/switches used in the time range, optional **uplink/AP syslog**, roaming/RSSI for wireless, **raw events viewer** (not a table). |
 | **UniFi - WiFi Experience & Roaming** | Fleet-wide wireless RCA: kicks by AP, association failures over time, most-kicked low-RSSI clients, roaming churn, TX-retry by AP. |
 | **UniFi - Auditing** | Device SSH logins (**who / from where / when**), login sources, port link up/down history, **config-change detection** (firmware/IP/state), and an errors/warnings timeline. Login and port rows drill down to the device. |
-| **UniFi - Flow Analysis** | NetFlow/IPFIX from `index=netflow` (`sourcetype=stream:netflow`): Sankey of LAN clients → service, talkers, conversations, ports/services, protocol mix, UniFi client enrichment. |
+| **UniFi - Flow Analysis** | NetFlow/IPFIX from `index=netflow` (`sourcetype=stream:netflow`): Sankey of source IP → destination IP (plus LAN clients → service), talkers, conversations, ports/services, protocol mix, UniFi client enrichment. |
 
 Drilldowns pass the device name / client MAC as a token, and the target
 dashboard shows **only** the selected entities' telemetry, asset and syslog.
@@ -241,6 +241,23 @@ unifi_app_for_splunk/
 ---
 
 ## 9. Changelog
+
+**1.4.2** - Flow Analysis fix
+- **Fixed empty Flow Analysis dashboard** (blank Sankey, empty "Bytes in" tile).
+  Splunk Stream delivers the byte count as the aggregated field `sum(bytes_in)`;
+  the dashboard summed a non-existent `bytes_in`. New macro `unifi_flows`
+  normalizes both field variants, drops IPFIX template/options records and adds
+  direction (`out` / `in` / `lan`). No Stream or UniFi configuration change needed.
+- New main **Sankey: Source IP -> Destination IP** (UniFi client / device names
+  resolved from the lookups) with a direction selector (all, upload, download,
+  LAN-to-LAN). The previous client -> service Sankey is kept below it.
+- Source/Destination columns in Top conversations and Top destinations; clients
+  table now shows upload and download MB; "Traffic by direction" replaces the
+  empty exporter table; flow counts use Stream's aggregated `count`.
+- Dashboard no longer depends on the `unifi_netflow` macro, so a local override of
+  it can no longer break the dashboard. `unifi_netflow` itself is repaired too.
+- Packets are not shown: the default Stream netflow definition delivers no packet
+  counters (always 0).
 
 **1.4.1**
 - Auto-refresh now **defaults to 5 minutes** on every dashboard (including Topology)

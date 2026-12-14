@@ -69,7 +69,7 @@ Full setup, including getting UniFi syslog into Splunk via SC4S, is in the in-ap
 | **UniFi – Client Drilldown** | One **or more** clients: identity + vendor, wired switch or Wi-Fi AP attachment, APs/switches used, optional uplink/AP logs, raw syslog viewer. |
 | **UniFi – WiFi Experience & Roaming** | Fleet-wide wireless RCA: kicks by AP, association failures, low-RSSI kicked clients, roaming churn, TX-retry by AP. |
 | **UniFi – Auditing** | Device SSH logins (who/where/when), port up/down history, config-change detection, errors/warnings timeline. |
-| **UniFi – Flow Analysis** | NetFlow/IPFIX (`index=netflow`): Sankey of LAN clients → service, talkers, conversations, ports, protocol mix, UniFi client enrichment. |
+| **UniFi – Flow Analysis** | NetFlow/IPFIX (`index=netflow`): Sankey of source IP → destination IP (plus LAN clients → service), talkers, conversations, ports, protocol mix, UniFi client enrichment. |
 
 All dashboards auto-refresh every **5 minutes** by default (changeable), and a **Setup page** discovers your
 indexes and writes the macros on Save.
